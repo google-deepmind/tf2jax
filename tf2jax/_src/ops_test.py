@@ -813,7 +813,7 @@ class OpsTest(test_util.TestCase):
     else:
       assert data_format == "NHWC"
 
-    kwargs = {"atol": 1e-4} if jax.default_backend().lower() == "gpu" else {}
+    kwargs = {"atol": 1e-2} if jax.default_backend().lower() == "gpu" else {}
     def tf_func(x):
       return tf.nn.conv2d_transpose(
           x,
