@@ -89,11 +89,11 @@ class ShardingTest(test_util.TestCase):
     # Check gradients.
     @jax.grad
     def unpartitioned_grad(params, xs):
-      return jnp.sum(jax.jit(transformed_apply)(params, xs))
+      return jnp.sum(jax.jit(transformed_apply)(params, xs))  # pyrefly: ignore[bad-argument-type]
 
     @jax.grad
     def partitioned_grad(params, xs):
-      return jnp.sum(partitioned_apply(params, xs))
+      return jnp.sum(partitioned_apply(params, xs))  # pyrefly: ignore[bad-argument-type]
 
     self.assertAllClose(
         unpartitioned_grad(params, images),
@@ -140,13 +140,13 @@ class ShardingTest(test_util.TestCase):
 
     # Check shardings.
     unpartitioned_output = jax.jit(transformed_apply)(params, images)
-    self.assertLen(unpartitioned_output.devices(), 1)
+    self.assertLen(unpartitioned_output.devices(), 1)  # pyrefly: ignore[missing-attribute]
     partitioned_output = partitioned_apply(params, images)
-    self.assertLen(partitioned_output.devices(), 8)
+    self.assertLen(partitioned_output.devices(), 8)  # pyrefly: ignore[missing-attribute]
     reloaded_output = jax.jit(jax_fn)(params, images)
     self.assertLen(reloaded_output.devices(), 8)
     self.assertTrue(
-        partitioned_output.sharding.is_equivalent_to(
+        partitioned_output.sharding.is_equivalent_to(  # pyrefly: ignore[missing-attribute]
             reloaded_output.sharding, 4
         )
     )
